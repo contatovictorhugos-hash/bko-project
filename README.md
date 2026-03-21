@@ -15,36 +15,42 @@ O projeto nativamente requer a versao 21 LTS do Java.
 3. Siga o *Next > Next > Finish* mantendo as caixas marcadas de variaveis de ambiente (Enviroment Variables JAVA_HOME e Path).
 4. No terminal digite `java -version` para checar se ele instalou corretamente. Devera aparecer `openjdk version "21"`.
 
-### Passo 2: O Banco de Dados (PostgreSQL)
-Ha dois caminhos para usar nosso banco, recomendamos usar a instalacao via **Docker** pela praticidade:
+### Passo 2: O Banco de Dados e a Aplicação
+Você tem duas opções principais para subir o banco de dados e rodar o projeto. Recomendamos a Opção 1 (via **Docker**) pela praticidade.
 
-**Modo Docker:**
+**Opção 1: Tudo via Docker (Mais prático)**
+Se você quer rodar o banco de dados e a aplicação web através de containers, sem instalar Java e Maven localmente, faça o seguinte:
 1. Baixe o **Docker Desktop** no site oficial: `https://www.docker.com/products/docker-desktop/`
-2. Instale e garanta que a lula esteja rodando na barra de icones no canto do Windows/Mac.
-3. Navegue para a pasta oficial do projeto Backoffice usando o seu terminal de comando:
+2. Instale e garanta que ele esteja rodando (ícone ativo na barra de tarefas).
+3. Navegue para a pasta oficial do projeto no seu terminal:
    `cd c:\caminho\para\backoffice_prj`
-4. Na raiz da pasta, ligue exclusivamente a peca do Banco de Dados pelo Compose:
+4. Na raiz da pasta, execute o Docker Compose para subir ambos os serviços:
+   `docker-compose up -d --build`
+5. O PostgreSQL estará rodando com a senha segura (5432) e o servidor Backoffice subirá na porta 8080.
+6. Confira o andamento da aplicação subindo com: `docker-compose logs -f app`
+
+**Opção 2: Híbrido (Docker Banco + Maven Java App)**
+Se você é desenvolvedor e vai editar/compilar o código fonte localmente:
+1. Certifique-se de que tem o Java instalado (Passo 1).
+2. Na raiz da pasta, ligue exclusivamente a peça do Banco de Dados pelo Compose:
    `docker-compose up -d db`
-5. O PostgreSQL estara blindado e rodando intacto localmente.
-
-**Modo Instalacao Nativa:**
-Se nao quiser Docker, precisa do instalador direto.
-1. Baixe o instalador no site: `https://postgresql.org/download/`
-2. Instale, use a senha `admin` pro usuario `postgres` global da maquina.
-3. Abra um pgAdmin logue e certifique-se de que a porta `5432` esta ouvindo.
-
-### Passo 3: Compilando e Rodando a Aplicacao (Backoffice)
-Agora que sua maquina tem a Engine do Java e um Host de Banco de Dados.
-
-1. Dentro da pasta principal do sistema pelo seu Terminal:
-   `cd c:\caminho\para\backoffice_prj`
-2. Se estiver em Windows, acione o gatilho empacotador do Maven (ele vai baixar sozinho a internet inteira do Java na primeira vez, espere alguns minutos):
+3. Se estiver em Windows, ligue a aplicação usando o Maven Wrapper:
    `.\mvnw.cmd spring-boot:run`
-   Se estiver Linux/Mac, use: `./mvnw spring-boot:run`
-3. O Spring levantara o TomCat interno, aplicara o SQL limpo com o Hibernate JPA e inserira os administradores.
-4. Acesse seu navegador oficial em: **http://localhost:8080**
+   Se estiver Linux/Mac, acione com: `./mvnw spring-boot:run`
+4. O Spring Web começará a rodar e injetar o Tomcat nas portas internas, junto com os Admins oficiais.
 
-E pra desligar quando cansar? No seu proprio terminal de execucao, apenas pressione o atalho local `CTRL + C` para matar o servidor Java, e `docker-compose down` para adormecer o PostgreSQL.
+*Quer usar Banco de Dados Nativo?*
+Caso deteste Docker, baixe o instalador do Postgres (`https://postgresql.org/download/`), crie a role `admin` no banco global local pra liberar a escuta `5432` da mesma forma.
+
+### Passo 3: Acessando o Sistema Oficial
+Com os passos estabilizados, o sistema fluirá do JPA:
+
+1. Acesse seu navegador oficial em: **http://localhost:8080**
+2. Ele vai exigir o Login (Veja o Painel de Credenciais no Fim deste Documento).
+
+E pra desligar quando fechar tudo?
+- Na **Opção 1**: Apenas rode `docker-compose down`.
+- Na **Opção 2**: No terminal de execução do app, use `CTRL + C` para matar o servidor Java e então no terminal do Docker, dê um `docker-compose down`.
 
 ---
 

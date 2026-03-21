@@ -1,56 +1,56 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/head :: head('Users - Backoffice')}"></head>
-<body class="bg-gray-50 flex h-screen overflow-hidden">
+<body class="bg-anthro-bg flex h-screen overflow-hidden text-anthro-text font-sans">
 
     <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
     <div class="flex-1 flex flex-col h-full overflow-y-auto w-full">
-        <header class="bg-white/80 backdrop-blur-md sticky top-0 z-20 shadow-sm border-b border-gray-200 py-5 px-8 flex justify-between items-center">
-            <h2 class="text-2xl font-bold text-gray-800 tracking-tight">System Users Management</h2>
+        <header class="bg-white sticky top-0 z-20 border-b border-anthro-border py-6 px-10 flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-anthro-text tracking-tight">System Users Management</h2>
             <div class="flex items-center">
-                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3 font-bold border border-blue-200">
+                <div class="w-8 h-8 rounded-full bg-anthro-accent/10 text-anthro-accent flex items-center justify-center mr-3 font-bold border border-anthro-accent/20">
                     <span th:text="${#strings.substring(#authentication.name, 0, 1).toUpperCase()}">U</span>
                 </div>
-                <div class="text-sm text-gray-600 font-medium">Logged as: <span th:text="${#authentication.name}" class="text-blue-700 font-bold ml-1">User</span></div>
+                <div class="text-sm text-anthro-sec font-medium">Logged as: <span th:text="${#authentication.name}" class="text-anthro-text font-bold ml-1">User</span></div>
             </div>
         </header>
 
-        <main class="flex-1 p-8">
-            <div th:if="${error}" class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded shadow-sm flex items-center" role="alert">
-                <i class="fas fa-exclamation-circle text-xl mr-3"></i>
+        <main class="flex-1 p-10">
+            <div th:if="${error}" class="bg-red-50 text-red-700 p-4 mb-8 rounded shadow-sm flex items-center border border-red-100" role="alert">
+                <i class="fas fa-exclamation-circle text-xl mr-3 text-red-500"></i>
                 <span th:text="${error}"></span>
             </div>
-            <div th:if="${success}" class="bg-green-50 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded shadow-sm flex items-center" role="alert">
-                <i class="fas fa-check-circle text-xl mr-3"></i>
+            <div th:if="${success}" class="bg-green-50 text-green-700 p-4 mb-8 rounded shadow-sm flex items-center border border-green-100" role="alert">
+                <i class="fas fa-check-circle text-xl mr-3 text-green-500"></i>
                 <span th:text="${success}"></span>
             </div>
-            <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
-                <div class="px-8 py-5 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
-                    <h3 class="text-lg font-bold text-gray-700 flex items-center">
-                        <i class="fas fa-users-cog text-gray-400 mr-3"></i> Registered Users Directory
+            <div class="bg-white border border-anthro-border rounded-xl shadow-sm overflow-hidden">
+                <div class="px-8 py-6 border-b border-anthro-border flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-anthro-text flex items-center">
+                        <i class="fas fa-users-cog text-anthro-sec mr-3"></i> Registered Users Directory
                     </h3>
                 </div>
 
-                <div th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="p-5 border-b border-gray-100 bg-white shadow-inner">
-                    <form th:action="@{/users/create}" method="post" class="flex flex-wrap items-end gap-4">
+                <div th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="p-6 border-b border-anthro-border bg-white">
+                    <form th:action="@{/users/create}" method="post" autocomplete="off" class="flex flex-wrap items-end gap-6">
                         <div class="flex-1 min-w-[200px]">
-                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Username</label>
-                            <input type="text" name="username" required class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 border p-2.5 text-sm transition-all focus:bg-white bg-gray-50">
+                            <label class="block text-xs font-semibold text-anthro-sec uppercase tracking-wider mb-2">Username</label>
+                            <input type="text" name="username" autocomplete="new-password" required class="w-full bg-transparent border-0 border-b-2 border-anthro-border py-2 px-0 text-anthro-text focus:ring-0 focus:border-anthro-accent transition-colors duration-300">
                         </div>
                         <div class="flex-1 min-w-[200px]">
-                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Initial Password</label>
-                            <input type="password" name="password" required class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 border p-2.5 text-sm transition-all focus:bg-white bg-gray-50">
+                            <label class="block text-xs font-semibold text-anthro-sec uppercase tracking-wider mb-2">Initial Password</label>
+                            <input type="password" name="password" autocomplete="new-password" required class="w-full bg-transparent border-0 border-b-2 border-anthro-border py-2 px-0 text-anthro-text focus:ring-0 focus:border-anthro-accent transition-colors duration-300">
                         </div>
                         <div class="w-48">
-                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">System Role</label>
-                            <select name="role" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 border p-2.5 text-sm bg-white cursor-pointer hover:border-blue-400 transition-colors">
+                            <label class="block text-xs font-semibold text-anthro-sec uppercase tracking-wider mb-2">System Role</label>
+                            <select name="role" class="w-full bg-transparent border-0 border-b-2 border-anthro-border py-2 px-0 text-anthro-text focus:ring-0 focus:border-anthro-accent transition-colors duration-300 cursor-pointer">
                                 <option value="ROLE_USER">Standard User</option>
                                 <option value="ROLE_ADMIN">Administrator</option>
                             </select>
                         </div>
                         <div>
-                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-6 rounded-lg shadow-md transition-all transform hover:-translate-y-0.5 text-sm flex items-center h-full">
+                            <button type="submit" class="bg-anthro-accent hover:bg-[#B36005] text-white font-semibold py-2.5 px-6 rounded-full transition-colors duration-300 text-sm flex items-center h-full">
                                 <i class="fas fa-user-plus mr-2"></i> Create User
                             </button>
                         </div>
@@ -60,71 +60,71 @@
                 <div class="overflow-x-auto w-full">
                     <table class="w-full text-left border-collapse min-w-max">
                         <thead>
-                            <tr class="bg-gray-100 text-gray-500 text-xs font-bold uppercase tracking-wider">
-                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 border-b border-gray-200">Username</th>
-                                <th class="py-4 px-6 border-b border-gray-200">Full Name</th>
-                                <th class="py-4 px-6 border-b border-gray-200">Email Address</th>
-                                <th class="py-4 px-6 border-b border-gray-200">Phone</th>
-                                <th class="py-4 px-6 border-b border-gray-200">Position</th>
-                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 border-b border-gray-200 text-right">Salary</th>
-                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 border-b border-gray-200">CPF</th>
-                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 border-b border-gray-200">RG</th>
-                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 border-b border-gray-200 text-center">Role</th>
-                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 border-b border-gray-200 text-center">Actions</th>
+                            <tr class="text-anthro-sec text-xs font-semibold uppercase tracking-wider border-b border-anthro-border">
+                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6">Username</th>
+                                <th class="py-4 px-6">Full Name</th>
+                                <th class="py-4 px-6">Email Address</th>
+                                <th class="py-4 px-6">Phone</th>
+                                <th class="py-4 px-6">Position</th>
+                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 text-right">Salary</th>
+                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6">CPF</th>
+                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6">RG</th>
+                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 text-center">Role</th>
+                                <th th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 text-center">Actions</th>
                             </tr>
                         </thead>
-                        <tbody class="text-gray-700 text-sm">
-                            <tr th:each="user : ${usersPage.content}" class="hover:bg-blue-50/50 border-b border-gray-100 last:border-0 transition-colors group">
-                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 font-bold text-gray-900" th:text="${user.username}">admin</td>
-                                <td class="py-4 px-6 font-medium" th:text="${user.name ?: '-'}">John Doe</td>
-                                <td class="py-4 px-6 text-gray-500" th:text="${user.email ?: '-'}">admin@example.com</td>
-                                <td class="py-4 px-6 text-gray-500" th:text="${user.phone ?: '-'}">+1 234 567 890</td>
-                                <td class="py-4 px-6 text-gray-500 font-medium" th:text="${user.position ?: '-'}">Developer</td>
-                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 text-gray-700 font-semibold text-right" th:text="${user.salary ?: '-'}">R$ 0,00</td>
-                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 text-gray-500" th:text="${user.cpf ?: '-'}">000.000.000-00</td>
-                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 text-gray-500" th:text="${user.rg ?: '-'}">00.000.000-0</td>
-                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 text-center">
+                        <tbody class="text-anthro-text text-sm">
+                            <tr th:each="user : ${usersPage.content}" class="hover:bg-[#F0F0EE] border-b border-anthro-border last:border-0 transition-colors duration-300 group">
+                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-5 px-6 font-bold" th:text="${user.username}">admin</td>
+                                <td class="py-5 px-6 font-medium" th:text="${user.name ?: '-'}">John Doe</td>
+                                <td class="py-5 px-6 text-anthro-sec" th:text="${user.email ?: '-'}">admin@example.com</td>
+                                <td class="py-5 px-6 text-anthro-sec" th:text="${user.phone ?: '-'}">+1 234 567 890</td>
+                                <td class="py-5 px-6 text-anthro-sec font-medium" th:text="${user.position ?: '-'}">Developer</td>
+                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-5 px-6 font-semibold text-right" th:text="${user.salary ?: '-'}">R$ 0,00</td>
+                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-5 px-6 text-anthro-sec" th:text="${user.cpf ?: '-'}">000.000.000-00</td>
+                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-5 px-6 text-anthro-sec" th:text="${user.rg ?: '-'}">00.000.000-0</td>
+                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-5 px-6 text-center">
                                     <span th:text="${user.role.name() == 'ROLE_ADMIN' ? 'Admin' : 'User'}" 
-                                          th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'bg-purple-100 text-purple-700 border-purple-200' : 'bg-blue-100 text-blue-700 border-blue-200'}"
-                                          class="px-3 py-1 rounded-full text-xs font-bold border tracking-wide inline-block shadow-sm">ROLE</span>
+                                          th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'bg-anthro-text text-white' : 'bg-anthro-border text-anthro-text'}"
+                                          class="px-3 py-1 rounded-full text-xs font-bold tracking-widest inline-block shadow-sm">ROLE</span>
                                 </td>
-                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-4 px-6 text-center">
-                                    <div class="flex justify-center space-x-3 opacity-0 group-hover:opacity-100 transition-opacity" th:if="${user.username != 'admin' and user.username != #authentication.name}">
+                                <td th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" class="py-5 px-6 text-center">
+                                    <div class="flex justify-center items-center space-x-4 opacity-0 group-hover:opacity-100 transition-opacity" th:if="${user.username != 'admin' and user.username != #authentication.name}">
                                         <form th:action="@{/users/role/{id}(id=${user.id})}" method="post" class="inline">
-                                            <button type="submit" class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500" th:title="${user.role.name() == 'ROLE_ADMIN' ? 'Demote to User' : 'Promote to Admin'}">
-                                                <i th:class="${user.role.name() == 'ROLE_ADMIN' ? 'fas fa-arrow-down text-xs' : 'fas fa-arrow-up text-xs'}"></i>
+                                            <button type="submit" class="text-anthro-sec hover:text-anthro-accent transition-colors" th:title="${user.role.name() == 'ROLE_ADMIN' ? 'Demote to User' : 'Promote to Admin'}">
+                                                <i th:class="${user.role.name() == 'ROLE_ADMIN' ? 'fas fa-arrow-down' : 'fas fa-arrow-up'}"></i>
                                             </button>
                                         </form>
                                         <form th:action="@{/users/reset-password/{id}(id=${user.id})}" method="post" class="inline" th:if="${user.cpf != null}" onsubmit="return confirm('Reset this user\'s password to their CPF numbers?');">
-                                            <button type="submit" class="w-8 h-8 flex items-center justify-center rounded-full bg-yellow-50 text-yellow-600 hover:bg-yellow-500 hover:text-white transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-yellow-500" title="Reset Password to CPF">
-                                                <i class="fas fa-key text-xs"></i>
+                                            <button type="submit" class="text-anthro-sec hover:text-anthro-accent transition-colors" title="Reset Password to CPF">
+                                                <i class="fas fa-key"></i>
                                             </button>
                                         </form>
                                         <form th:action="@{/users/delete/{id}(id=${user.id})}" method="post" class="inline" onsubmit="return confirm('Are you sure you want to delete this user? This action cannot be undone.');">
-                                            <button type="submit" class="w-8 h-8 flex items-center justify-center rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-red-500" title="Delete User">
-                                                <i class="fas fa-trash-alt text-xs"></i>
+                                            <button type="submit" class="text-anthro-sec hover:text-red-500 transition-colors" title="Delete User">
+                                                <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </form>
                                     </div>
-                                    <div th:if="${user.username == 'admin' or user.username == #authentication.name}" class="text-gray-400 text-xs italic">
+                                    <div th:if="${user.username == 'admin' or user.username == #authentication.name}" class="text-anthro-sec/60 font-semibold text-xs tracking-wide">
                                         Protected
                                     </div>
                                 </td>
                             </tr>
                             <tr th:if="${usersPage.content.size() == 0}">
-                                <td colspan="10" class="py-8 text-center text-gray-500">No users found in the system.</td>
+                                <td colspan="10" class="py-10 text-center text-anthro-sec">No users found in the system.</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 
                 <!-- Pagination Buttons -->
-                <div class="px-8 py-5 bg-gray-50/80 border-t border-gray-100 flex items-center justify-between" th:if="${usersPage.totalPages > 1}">
-                    <span class="text-sm text-gray-500 font-medium">
-                        Showing page <span class="font-bold text-gray-800" th:text="${usersPage.number + 1}"></span> of <span class="font-bold text-gray-800" th:text="${usersPage.totalPages}"></span>
+                <div class="px-8 py-6 bg-white border-t border-anthro-border flex items-center justify-between" th:if="${usersPage.totalPages > 1}">
+                    <span class="text-sm text-anthro-sec font-medium">
+                        Showing page <span class="font-bold text-anthro-text" th:text="${usersPage.number + 1}"></span> of <span class="font-bold text-anthro-text" th:text="${usersPage.totalPages}"></span>
                     </span>
                     <div class="flex space-x-2">
-                        <a th:if="${usersPage.hasPrevious()}" th:href="@{/users(page=${usersPage.number - 1})}" class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-blue-600 text-sm font-semibold transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200 flex items-center">
+                        <a th:if="${usersPage.hasPrevious()}" th:href="@{/users(page=${usersPage.number - 1})}" class="px-4 py-2 border border-anthro-border rounded-full text-anthro-text hover:border-anthro-accent hover:text-anthro-accent text-sm font-semibold transition-colors flex items-center">
                             <i class="fas fa-chevron-left mr-2 text-xs"></i> Prev
                         </a>
                         
@@ -132,12 +132,12 @@
                             <a th:each="pageNum : ${#numbers.sequence(0, usersPage.totalPages - 1)}" 
                                th:href="@{/users(page=${pageNum})}"
                                th:text="${pageNum + 1}"
-                               th:class="${pageNum == usersPage.number} ? 'px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold shadow-sm' : 'px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-blue-600 text-sm font-semibold transition-colors shadow-sm'">
+                               th:class="${pageNum == usersPage.number} ? 'px-4 py-2 bg-anthro-text text-white rounded-full text-sm font-bold' : 'px-4 py-2 border border-transparent rounded-full text-anthro-sec hover:text-anthro-text hover:bg-[#F0F0EE] text-sm font-semibold transition-colors'">
                                 1
                             </a>
                         </div>
 
-                        <a th:if="${usersPage.hasNext()}" th:href="@{/users(page=${usersPage.number + 1})}" class="px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-blue-600 text-sm font-semibold transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200 flex items-center">
+                        <a th:if="${usersPage.hasNext()}" th:href="@{/users(page=${usersPage.number + 1})}" class="px-4 py-2 border border-anthro-border rounded-full text-anthro-text hover:border-anthro-accent hover:text-anthro-accent text-sm font-semibold transition-colors flex items-center">
                             Next <i class="fas fa-chevron-right ml-2 text-xs"></i>
                         </a>
                     </div>

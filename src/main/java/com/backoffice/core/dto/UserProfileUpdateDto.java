@@ -34,7 +34,7 @@ public class UserProfileUpdateDto {
     private String email;
 
     // Used only during first-time setup or password change
-    @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,}$", message = "A senha deve ter no mínimo 8 caracteres, com ao menos uma maiúscula, uma minúscula, um número e um caractere especial.")
+    @Pattern(regexp = "^$|^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,}$", message = "A senha deve ter no mínimo 8 caracteres, com ao menos uma maiúscula, uma minúscula, um número e um caractere especial.")
     private String newPassword;
 
     public String getName() { return name; }

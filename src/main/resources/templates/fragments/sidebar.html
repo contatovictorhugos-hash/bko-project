@@ -1,27 +1,40 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <body>
-<div th:fragment="sidebar" class="bg-gray-800 text-white w-64 min-h-screen flex flex-col shadow-xl">
-    <div class="p-4 flex items-center justify-center border-b border-gray-700">
-        <h1 class="text-2xl font-bold tracking-wider text-blue-400">BACKOFFICE</h1>
+    <div th:fragment="sidebar"
+        class="bg-anthro-bg text-anthro-text w-64 min-h-screen flex flex-col border-r border-anthro-border/50">
+        <div class="p-8 flex items-center border-b border-anthro-border/30">
+            <h1 class="text-xl font-bold tracking-tight text-anthro-text flex items-center">
+                <svg class="w-5 h-5 mr-2 text-anthro-accent" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+                Backoffice
+            </h1>
+        </div>
+        <nav class="flex-1 px-6 py-8 space-y-2 mt-2">
+            <a th:href="@{/users}"
+                class="flex items-center px-4 py-2.5 text-anthro-sec hover:text-anthro-accent rounded-lg transition-colors duration-300 font-medium group">
+                <i class="fas fa-users w-6 transition-transform duration-300 group-hover:-translate-y-0.5"></i>
+                <span>Users List</span>
+            </a>
+            <a th:if="${#authentication.name != 'admin'}" th:href="@{/profile/edit}"
+                class="flex items-center px-4 py-2.5 text-anthro-sec hover:text-anthro-accent rounded-lg transition-colors duration-300 font-medium group">
+                <i class="fas fa-user-edit w-6 transition-transform duration-300 group-hover:-translate-y-0.5"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+        <div class="p-6 border-t border-anthro-border/30">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="w-full flex items-center justify-center px-4 py-2.5 
+                           text-anthro-sec rounded-lg font-medium text-sm
+                           transition-all duration-300 
+                           hover:text-red-600 hover:bg-red-50">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                </button>
+            </form>
+        </div>
     </div>
-    <nav class="flex-1 px-4 py-6 space-y-3 mt-2">
-        <a th:href="@{/users}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors">
-            <i class="fas fa-users w-6"></i>
-            <span class="font-medium">Users List</span>
-        </a>
-        <a th:if="${#authentication.name != 'admin'}" th:href="@{/profile/edit}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors">
-            <i class="fas fa-user-edit w-6"></i>
-            <span class="font-medium">My Profile</span>
-        </a>
-    </nav>
-    <div class="p-4 border-t border-gray-700 bg-gray-900">
-        <form th:action="@{/logout}" method="post">
-            <button type="submit" class="w-full flex items-center justify-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md transition-colors shadow">
-                <i class="fas fa-sign-out-alt mr-2"></i> Logout
-            </button>
-        </form>
-    </div>
-</div>
 </body>
+
 </html>

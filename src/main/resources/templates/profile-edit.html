@@ -1,73 +1,105 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/head :: head('My Profile - Backoffice')}"></head>
-<body class="bg-gray-50 font-sans text-gray-900 leading-normal tracking-normal flex h-screen overflow-hidden">
+<body class="bg-anthro-bg flex h-screen overflow-hidden text-anthro-text font-sans tracking-normal">
 
     <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
-    <div class="flex-1 flex flex-col h-full overflow-y-auto">
-        <header class="bg-white/80 backdrop-blur-md sticky top-0 z-20 shadow-sm border-b border-gray-200 flex justify-between items-center py-5 px-8">
-            <h2 class="text-2xl font-bold text-gray-800 tracking-tight">My Profile</h2>
+    <div class="flex-1 flex flex-col h-full overflow-y-auto w-full">
+        <header class="bg-white sticky top-0 z-20 border-b border-anthro-border py-6 px-10 flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-anthro-text tracking-tight">My Profile</h2>
             <div class="flex items-center">
-                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3 font-bold border border-blue-200">
+                <div class="w-8 h-8 rounded-full bg-anthro-accent/10 text-anthro-accent flex items-center justify-center mr-3 font-bold border border-anthro-accent/20">
                     <span th:text="${#strings.substring(#authentication.name, 0, 1).toUpperCase()}">U</span>
                 </div>
-                <span class="text-gray-600 text-sm font-medium" th:text="${#authentication.name}">User</span>
+                <div class="text-sm text-anthro-sec font-medium">Logged as: <span th:text="${#authentication.name}" class="text-anthro-text font-bold ml-1">User</span></div>
             </div>
         </header>
 
-        <main class="flex-1 p-8">
-            <div class="bg-white rounded-xl shadow-md border border-gray-100 p-8 max-w-4xl border-t-4 border-t-blue-500 relative">
+        <main class="flex-1 p-10 flex justify-center items-start">
+            <div class="w-full max-w-4xl bg-white rounded-2xl border border-anthro-border shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-12 mt-4">
                 
-                <h3 class="text-xl font-bold text-gray-800 mb-6 border-b pb-4">Personal Information</h3>
+                <div class="mb-10 border-b border-anthro-border pb-6">
+                    <h3 class="text-2xl font-semibold text-anthro-text tracking-tight flex items-center">
+                        <i class="fas fa-user-circle text-anthro-sec mr-3"></i> Personal Information
+                    </h3>
+                </div>
                 
-                <form th:action="@{/profile/edit}" th:object="${profileDto}" method="post" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 ml-1">Full Name</label>
-                            <input type="text" th:field="*{name}" class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 border p-3 bg-gray-50 focus:bg-white transition-colors">
-                            <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-red-500 text-xs mt-1 ml-1"></p>
+                <form th:action="@{/profile/edit}" th:object="${profileDto}" method="post" autocomplete="off" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+                        
+                        <div class="relative group">
+                            <input type="text" id="name" th:field="*{name}" placeholder="Full Name"
+                                   class="peer w-full bg-transparent border-0 border-b-[2px] border-gray-200 pb-2.5 pt-2 text-anthro-text text-[15px] focus:ring-0 focus:border-anthro-accent transition-colors duration-300 placeholder-transparent">
+                            <label for="name" 
+                                   class="absolute left-0 -top-4 text-[11px] font-medium text-anthro-sec 
+                                          peer-placeholder-shown:text-[15px] peer-placeholder-shown:text-anthro-sec peer-placeholder-shown:top-2 
+                                          peer-focus:-top-4 peer-focus:text-[11px] peer-focus:text-anthro-sec  
+                                          transition-all duration-300 cursor-text select-none">
+                                Full Name
+                            </label>
+                            <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-red-500 text-xs mt-2"></p>
                         </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 ml-1">Email Address</label>
-                            <input type="email" th:field="*{email}" class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 border p-3 bg-gray-50 focus:bg-white transition-colors">
-                            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-red-500 text-xs mt-1 ml-1"></p>
+
+                        <div class="relative group">
+                            <input type="email" id="email" th:field="*{email}" placeholder="Email Address"
+                                   class="peer w-full bg-transparent border-0 border-b-[2px] border-gray-200 pb-2.5 pt-2 text-anthro-text text-[15px] focus:ring-0 focus:border-anthro-accent transition-colors duration-300 placeholder-transparent">
+                            <label for="email" 
+                                   class="absolute left-0 -top-4 text-[11px] font-medium text-anthro-sec 
+                                          peer-placeholder-shown:text-[15px] peer-placeholder-shown:text-anthro-sec peer-placeholder-shown:top-2 
+                                          peer-focus:-top-4 peer-focus:text-[11px] peer-focus:text-anthro-sec  
+                                          transition-all duration-300 cursor-text select-none">
+                                Email Address
+                            </label>
+                            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-red-500 text-xs mt-2"></p>
                         </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 ml-1">CPF</label>
-                            <input type="text" th:field="*{cpf}" id="cpf" maxlength="14" class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 border p-3 bg-gray-50 focus:bg-white transition-colors">
-                            <p th:if="${#fields.hasErrors('cpf')}" th:errors="*{cpf}" class="text-red-500 text-xs mt-1 ml-1"></p>
+                        
+                        <div class="relative group">
+                            <input type="text" id="cpf" th:field="*{cpf}" maxlength="14" placeholder="CPF"
+                                   class="peer w-full bg-transparent border-0 border-b-[2px] border-gray-200 pb-2.5 pt-2 text-anthro-text text-[15px] focus:ring-0 focus:border-anthro-accent transition-colors duration-300 placeholder-transparent">
+                            <label for="cpf" class="absolute left-0 -top-4 text-[11px] font-medium text-anthro-sec peer-placeholder-shown:text-[15px] peer-placeholder-shown:text-anthro-sec peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[11px] peer-focus:text-anthro-sec transition-all duration-300 cursor-text select-none">CPF</label>
+                            <p th:if="${#fields.hasErrors('cpf')}" th:errors="*{cpf}" class="text-red-500 text-xs mt-2"></p>
                         </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 ml-1">RG</label>
-                            <input type="text" th:field="*{rg}" minlength="12" maxlength="12" class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 border p-3 bg-gray-50 focus:bg-white transition-colors">
-                            <p th:if="${#fields.hasErrors('rg')}" th:errors="*{rg}" class="text-red-500 text-xs mt-1 ml-1"></p>
+
+                        <div class="relative group">
+                            <input type="text" id="rg" th:field="*{rg}" minlength="12" maxlength="12" placeholder="RG"
+                                   class="peer w-full bg-transparent border-0 border-b-[2px] border-gray-200 pb-2.5 pt-2 text-anthro-text text-[15px] focus:ring-0 focus:border-anthro-accent transition-colors duration-300 placeholder-transparent">
+                            <label for="rg" class="absolute left-0 -top-4 text-[11px] font-medium text-anthro-sec peer-placeholder-shown:text-[15px] peer-placeholder-shown:text-anthro-sec peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[11px] peer-focus:text-anthro-sec transition-all duration-300 cursor-text select-none">RG</label>
+                            <p th:if="${#fields.hasErrors('rg')}" th:errors="*{rg}" class="text-red-500 text-xs mt-2"></p>
                         </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 ml-1">Phone</label>
-                            <input type="text" th:field="*{phone}" id="phone" maxlength="15" class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 border p-3 bg-gray-50 focus:bg-white transition-colors">
-                            <p th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="text-red-500 text-xs mt-1 ml-1"></p>
+
+                        <div class="relative group">
+                            <input type="text" id="phone" th:field="*{phone}" maxlength="15" placeholder="Phone"
+                                   class="peer w-full bg-transparent border-0 border-b-[2px] border-gray-200 pb-2.5 pt-2 text-anthro-text text-[15px] focus:ring-0 focus:border-anthro-accent transition-colors duration-300 placeholder-transparent">
+                            <label for="phone" class="absolute left-0 -top-4 text-[11px] font-medium text-anthro-sec peer-placeholder-shown:text-[15px] peer-placeholder-shown:text-anthro-sec peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[11px] peer-focus:text-anthro-sec transition-all duration-300 cursor-text select-none">Phone</label>
+                            <p th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="text-red-500 text-xs mt-2"></p>
                         </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 ml-1">Position</label>
-                            <input type="text" th:field="*{position}" class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 border p-3 bg-gray-50 focus:bg-white transition-colors">
-                            <p th:if="${#fields.hasErrors('position')}" th:errors="*{position}" class="text-red-500 text-xs mt-1 ml-1"></p>
+
+                        <div class="relative group">
+                            <input type="text" id="position" th:field="*{position}" placeholder="Position"
+                                   class="peer w-full bg-transparent border-0 border-b-[2px] border-gray-200 pb-2.5 pt-2 text-anthro-text text-[15px] focus:ring-0 focus:border-anthro-accent transition-colors duration-300 placeholder-transparent">
+                            <label for="position" class="absolute left-0 -top-4 text-[11px] font-medium text-anthro-sec peer-placeholder-shown:text-[15px] peer-placeholder-shown:text-anthro-sec peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[11px] peer-focus:text-anthro-sec transition-all duration-300 cursor-text select-none">Position</label>
+                            <p th:if="${#fields.hasErrors('position')}" th:errors="*{position}" class="text-red-500 text-xs mt-2"></p>
                         </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 ml-1">Salary</label>
-                            <input type="text" th:field="*{salary}" id="salary" class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 border p-3 bg-gray-50 focus:bg-white transition-colors">
-                            <p th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}" class="text-red-500 text-xs mt-1 ml-1"></p>
+
+                        <div class="relative group">
+                            <input type="text" id="salary" th:field="*{salary}" placeholder="Salary"
+                                   class="peer w-full bg-transparent border-0 border-b-[2px] border-gray-200 pb-2.5 pt-2 text-anthro-text text-[15px] focus:ring-0 focus:border-anthro-accent transition-colors duration-300 placeholder-transparent">
+                            <label for="salary" class="absolute left-0 -top-4 text-[11px] font-medium text-anthro-sec peer-placeholder-shown:text-[15px] peer-placeholder-shown:text-anthro-sec peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[11px] peer-focus:text-anthro-sec transition-all duration-300 cursor-text select-none">Salary</label>
+                            <p th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}" class="text-red-500 text-xs mt-2"></p>
                         </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 ml-1">New Password (Opcional)</label>
-                            <input type="password" th:field="*{newPassword}" autocomplete="new-password" class="mt-2 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 border p-3 bg-gray-50 focus:bg-white transition-colors" placeholder="Deixe vazio para manter a atual">
-                            <p class="text-gray-400 text-xs mt-1 ml-1">Mín 8 caracters, 1 maiúscula, 1 minúscula, 1 número, 1 especial</p>
-                            <p th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}" class="text-red-500 text-xs mt-1 ml-1"></p>
+
+                        <div class="relative group">
+                            <input type="password" id="newPassword" th:field="*{newPassword}" autocomplete="new-password" placeholder="New Password (Optional)"
+                                   class="peer w-full bg-transparent border-0 border-b-[2px] border-gray-200 pb-2.5 pt-2 text-anthro-text text-[15px] focus:ring-0 focus:border-anthro-accent transition-colors duration-300 placeholder-transparent">
+                            <label for="newPassword" class="absolute left-0 -top-4 text-[11px] font-medium text-anthro-sec peer-placeholder-shown:text-[15px] peer-placeholder-shown:text-anthro-sec peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-[11px] peer-focus:text-anthro-sec transition-all duration-300 cursor-text select-none">New Password (Opcional)</label>
+                            <p class="text-anthro-sec opacity-70 text-[10px] mt-2 font-medium">Deixe vazio para manter atual. Mín 8 chars, 1 maiúscula, 1 min, 1 num, 1 especial.</p>
+                            <p th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}" class="text-red-500 text-xs mt-1"></p>
                         </div>
                     </div>
                     
-                    <div class="pt-6 border-t border-gray-100 flex justify-end mt-8">
-                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-8 rounded-lg shadow transition-all transform hover:-translate-y-0.5 flex items-center">
+                    <div class="pt-8 flex justify-end">
+                        <button type="submit" class="bg-anthro-accent hover:bg-[#B45309] text-white font-medium py-3.5 px-10 rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-anthro-accent flex items-center shadow-sm">
                             <i class="fas fa-save mr-2"></i> Update Profile
                         </button>
                     </div>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Logged Out - Backoffice')}"></head>
+<body class="bg-gray-50 min-h-screen flex flex-col justify-center items-center font-sans tracking-normal">
+    
+    <div class="w-full max-w-sm bg-white rounded-2xl border border-gray-200 shadow-xl shadow-gray-200/50 p-10 mx-4 relative z-10 text-center">
+        
+        <div class="mx-auto w-12 h-12 bg-[#F0F0EE] text-anthro-sec rounded-full flex items-center justify-center mb-6">
+            <i class="fas fa-door-open text-xl"></i>
+        </div>
+
+        <h1 class="text-3xl font-semibold text-anthro-text tracking-tight mb-3">Logged Out</h1>
+        <p class="text-anthro-sec text-[13px] font-medium mt-3 mb-10">You have been successfully signed out of your backoffice account. Have a great day.</p>
+
+        <a th:href="@{/login}" 
+           class="w-full flex justify-center py-3.5 px-4 rounded-full text-[15px] font-medium text-white bg-anthro-accent hover:bg-[#B45309] focus:outline-none transition-colors duration-300">
+            Return to Login
+        </a>
+    </div>
+</body>
+</html>

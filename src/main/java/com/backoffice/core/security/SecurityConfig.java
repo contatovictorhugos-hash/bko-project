@@ -29,7 +29,7 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(authorize -> authorize
                 .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
-                .requestMatchers("/login").permitAll()
+                .requestMatchers("/login", "/logout-success").permitAll()
                 .requestMatchers("/users/delete/**", "/users/create", "/users/role/**", "/users/reset-password/**").hasAuthority("ROLE_ADMIN")
                 .requestMatchers("/users/**").hasAnyAuthority("ROLE_USER", "ROLE_ADMIN")
                 .requestMatchers("/profile/setup", "/profile/edit").authenticated()
@@ -42,7 +42,7 @@ public class SecurityConfig {
             )
             .logout(logout -> logout
                 .logoutUrl("/logout")
-                .logoutSuccessUrl("/login?logout")
+                .logoutSuccessUrl("/logout-success")
                 .permitAll()
             );
 
