@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sidebar" class="bg-gray-800 text-white w-64 min-h-screen flex flex-col shadow-xl">
+    <div class="p-4 flex items-center justify-center border-b border-gray-700">
+        <h1 class="text-2xl font-bold tracking-wider text-blue-400">BACKOFFICE</h1>
+    </div>
+    <nav class="flex-1 px-4 py-6 space-y-3 mt-2">
+        <a th:href="@{/users}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors">
+            <i class="fas fa-users w-6"></i>
+            <span class="font-medium">Users List</span>
+        </a>
+        <a th:if="${#authentication.name != 'admin'}" th:href="@{/profile/edit}" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors">
+            <i class="fas fa-user-edit w-6"></i>
+            <span class="font-medium">My Profile</span>
+        </a>
+    </nav>
+    <div class="p-4 border-t border-gray-700 bg-gray-900">
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="w-full flex items-center justify-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md transition-colors shadow">
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+            </button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
