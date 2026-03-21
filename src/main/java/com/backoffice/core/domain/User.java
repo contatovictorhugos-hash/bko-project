@@ -20,6 +20,9 @@ public class User {
     @Column(nullable = false)
     private RoleType role;
 
+    @Column(nullable = false, columnDefinition = "boolean default true")
+    private boolean active = true;
+
     @Column(nullable = false)
     private boolean completedProfile;
 
@@ -39,6 +42,15 @@ public class User {
         this.password = password;
         this.role = role;
         this.completedProfile = false;
+        this.active = true;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     public java.util.UUID getId() { return id; }

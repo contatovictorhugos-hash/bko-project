@@ -23,6 +23,10 @@ public class UserController {
     @GetMapping
     public String listUsers(@RequestParam(defaultValue = "0") int page,
                             @RequestParam(defaultValue = "10") int size,
+                            @RequestParam(required = false) String search,
+                            @RequestParam(required = false) String role,
+                            @RequestParam(required = false) String position,
+                            @RequestParam(required = false) Boolean activeStatus,
                             Model model,
                             @AuthenticationPrincipal UserDetailsImpl userDetails) {
         
@@ -30,14 +34,31 @@ public class UserController {
             return "redirect:/profile/setup";
         }
 
-        Page<User> usersPage = userService.findAllUsers(PageRequest.of(page, size));
+        boolean isAdmin = userDetails.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+        if (!isAdmin) {
+            activeStatus = true;
+        }
+
+        Page<User> usersPage = userService.findAllUsers(search, role, activeStatus, position, PageRequest.of(page, size, org.springframework.data.domain.Sort.by("username").ascending()));
+        
         model.addAttribute("usersPage", usersPage);
+        model.addAttribute("search", search);
+        model.addAttribute("role", role);
+        model.addAttribute("position", position);
+        model.addAttribute("activeStatus", activeStatus);
+        
         return "users-list";
     }
 
     @PostMapping("/delete/{id}")
     public String deleteUser(@PathVariable java.util.UUID id) {
         userService.deleteUser(id);
+        return "redirect:/users";
+    }
+
+    @PostMapping("/reactivate/{id}")
+    public String reactivateUser(@PathVariable java.util.UUID id) {
+        userService.reactivateUser(id);
         return "redirect:/users";
     }
 

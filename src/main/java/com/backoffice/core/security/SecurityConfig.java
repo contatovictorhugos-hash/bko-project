@@ -30,7 +30,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(authorize -> authorize
                 .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
                 .requestMatchers("/login", "/logout-success").permitAll()
-                .requestMatchers("/users/delete/**", "/users/create", "/users/role/**", "/users/reset-password/**").hasAuthority("ROLE_ADMIN")
+                .requestMatchers("/users/delete/**", "/users/create", "/users/role/**", "/users/reset-password/**", "/audit/**").hasAuthority("ROLE_ADMIN")
                 .requestMatchers("/users/**").hasAnyAuthority("ROLE_USER", "ROLE_ADMIN")
                 .requestMatchers("/profile/setup", "/profile/edit").authenticated()
                 .anyRequest().authenticated()

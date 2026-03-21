@@ -18,6 +18,11 @@
                 <i class="fas fa-users w-6 transition-transform duration-300 group-hover:-translate-y-0.5"></i>
                 <span>Users List</span>
             </a>
+            <a th:if="${#authorization.expression('hasAuthority(''ROLE_ADMIN'')')}" th:href="@{/audit}"
+                class="flex items-center px-4 py-2.5 text-anthro-sec hover:text-anthro-accent rounded-lg transition-colors duration-300 font-medium group">
+                <i class="fas fa-history w-6 transition-transform duration-300 group-hover:-translate-y-0.5"></i>
+                <span>Audit Logs</span>
+            </a>
             <a th:if="${#authentication.name != 'admin'}" th:href="@{/profile/edit}"
                 class="flex items-center px-4 py-2.5 text-anthro-sec hover:text-anthro-accent rounded-lg transition-colors duration-300 font-medium group">
                 <i class="fas fa-user-edit w-6 transition-transform duration-300 group-hover:-translate-y-0.5"></i>

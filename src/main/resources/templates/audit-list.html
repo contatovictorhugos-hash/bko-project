@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Audit Logs - Backoffice')}"></head>
+<body class="bg-anthro-bg flex h-screen overflow-hidden text-anthro-text font-sans">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="flex-1 flex flex-col h-full overflow-y-auto w-full">
+        <header class="bg-white sticky top-0 z-20 border-b border-anthro-border py-6 px-10 flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-anthro-text tracking-tight">Security Audit Logs</h2>
+            <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-anthro-accent/10 text-anthro-accent flex items-center justify-center mr-3 font-bold border border-anthro-accent/20">
+                    <span th:text="${#strings.substring(#authentication.name, 0, 1).toUpperCase()}">U</span>
+                </div>
+                <div class="text-sm text-anthro-sec font-medium">Logged as: <span th:text="${#authentication.name}" class="text-anthro-text font-bold ml-1">User</span></div>
+            </div>
+        </header>
+
+        <main class="flex-1 p-10">
+            <div class="bg-white border border-anthro-border rounded-xl shadow-sm overflow-hidden">
+                <div class="px-8 py-6 border-b border-anthro-border flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-anthro-text flex items-center">
+                        <i class="fas fa-history text-anthro-sec mr-3"></i> Forensic Action Tracker
+                    </h3>
+                </div>
+                
+                <div class="overflow-x-auto w-full">
+                    <table class="w-full text-left border-collapse min-w-max">
+                        <thead>
+                            <tr class="text-anthro-sec text-xs font-semibold uppercase tracking-wider border-b border-anthro-border">
+                                <th class="py-4 px-6 w-48">Timestamp</th>
+                                <th class="py-4 px-6 w-40">Action Type</th>
+                                <th class="py-4 px-6 w-40">Target User</th>
+                                <th class="py-4 px-6 w-40">Performed By</th>
+                                <th class="py-4 px-6">Details (Payload)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-anthro-text text-sm font-mono tracking-tight cursor-default">
+                            <tr th:each="log : ${logsPage.content}" class="hover:bg-[#F0F0EE] border-b border-anthro-border last:border-0 transition-colors duration-300">
+                                <td class="py-4 px-6 text-anthro-sec" th:text="${#temporals.format(log.timestamp, 'yyyy-MM-dd HH:mm:ss')}">2026-03-21 12:00:00</td>
+                                <td class="py-4 px-6">
+                                    <span th:text="${log.actionType}" 
+                                          th:classappend="${log.actionType.contains('DELETE') ? 'text-red-700 bg-red-50 border-red-200' : (log.actionType.contains('PROMOT') ? 'text-purple-700 bg-purple-50 border-purple-200' : 'text-anthro-text bg-gray-50 border-gray-200')}"
+                                          class="px-2 py-1 rounded border text-xs font-bold tracking-widest inline-block shadow-sm">ACTION</span>
+                                </td>
+                                <td class="py-4 px-6 font-bold" th:text="${log.targetUsername}">target</td>
+                                <td class="py-4 px-6 font-bold text-anthro-accent" th:text="${log.performedBy}">admin</td>
+                                <td class="py-4 px-6 text-anthro-sec text-xs" th:text="${log.details}">Details of what happened</td>
+                            </tr>
+                            <tr th:if="${logsPage.content.size() == 0}">
+                                <td colspan="5" class="py-10 text-center text-anthro-sec">No forensic logs found in the system yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="px-8 py-6 bg-white border-t border-anthro-border flex items-center justify-between" th:if="${logsPage.totalPages > 1}">
+                    <span class="text-sm text-anthro-sec font-medium">
+                        Showing page <span class="font-bold text-anthro-text" th:text="${logsPage.number + 1}"></span> of <span class="font-bold text-anthro-text" th:text="${logsPage.totalPages}"></span>
+                    </span>
+                    <div class="flex space-x-2">
+                        <a th:if="${logsPage.hasPrevious()}" th:href="@{/audit(page=${logsPage.number - 1})}" class="px-4 py-2 border border-anthro-border rounded-full text-anthro-text hover:border-anthro-accent hover:text-anthro-accent text-sm font-semibold transition-colors flex items-center">
+                            <i class="fas fa-chevron-left mr-2 text-xs"></i> Prev
+                        </a>
+                        
+                        <div class="hidden sm:flex space-x-1">
+                            <a th:each="pageNum : ${#numbers.sequence(0, logsPage.totalPages - 1)}" 
+                               th:href="@{/audit(page=${pageNum})}"
+                               th:text="${pageNum + 1}"
+                               th:class="${pageNum == logsPage.number} ? 'px-4 py-2 bg-anthro-text text-white rounded-full text-sm font-bold' : 'px-4 py-2 border border-transparent rounded-full text-anthro-sec hover:text-anthro-text hover:bg-[#F0F0EE] text-sm font-semibold transition-colors'">
+                                1
+                            </a>
+                        </div>
+
+                        <a th:if="${logsPage.hasNext()}" th:href="@{/audit(page=${logsPage.number + 1})}" class="px-4 py-2 border border-anthro-border rounded-full text-anthro-text hover:border-anthro-accent hover:text-anthro-accent text-sm font-semibold transition-colors flex items-center">
+                            Next <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
