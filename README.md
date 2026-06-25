@@ -1,112 +1,167 @@
-# Backoffice Project Administrativo
+# Backoffice
 
-Este e o projeto Backoffice desenvolvido com Spring Boot 3, Java 21, Spring Security 6, PostgreSQL e Thymeleaf + Tailwind CSS. Trata-se de uma aplicacao Server-Side Rendered (SSR) construida sob medida para governanca de perfis, controle de niveis hierarquicos e seguranca corporativa.
+> Provides a server-rendered internal administration panel for managing users, roles, and audit logs with form-based authentication.
 
----
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.x-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-## Passo a Passo para Subir o Projeto (Do Zero Absoluto)
+## Table of Contents
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Ecosystem](#ecosystem)
+- [Contributing](#contributing)
 
-Se voce chegou agora e nunca rodou um projeto Java ou um Banco de Dados na sua maquina, nao se preocupe. Siga rigorosamente este mini-tutorial desde o inicio para instalar e ver o sistema funcionando.
+## Overview
 
-### Passo 1: Instalacao do Java (JDK 21)
-O projeto nativamente requer a versao 21 LTS do Java.
-1. Acesse o site oficial da Oracle ou da Adoptium. Recomendamos o Adoptium (Eclipse Temurin) por ser Open-Source: `https://adoptium.net/`
-2. Escolha **Java 21** e baixe o instalador adequado do seu sistema operacional (Windows `.msi`, macOS `.pkg` ou Linux).
-3. Siga o *Next > Next > Finish* mantendo as caixas marcadas de variaveis de ambiente (Enviroment Variables JAVA_HOME e Path).
-4. No terminal digite `java -version` para checar se ele instalou corretamente. Devera aparecer `openjdk version "21"`.
+Backoffice is a Spring Boot web application that serves as an internal administration panel. It supports user registration, role-based access control (Admin / User), profile management, audit logging, and user lifecycle operations (create, deactivate, reactivate, password reset). The UI is server-rendered with Thymeleaf templates and secured through Spring Security with form-based login. A `DataSeeder` provisions an initial admin account on first startup.
 
-### Passo 2: O Banco de Dados e a Aplicação
-Você tem duas opções principais para subir o banco de dados e rodar o projeto. Recomendamos a Opção 1 (via **Docker**) pela praticidade.
+## Architecture
 
-**Opção 1: Tudo via Docker (Mais prático)**
-Se você quer rodar o banco de dados e a aplicação web através de containers, sem instalar Java e Maven localmente, faça o seguinte:
-1. Baixe o **Docker Desktop** no site oficial: `https://www.docker.com/products/docker-desktop/`
-2. Instale e garanta que ele esteja rodando (ícone ativo na barra de tarefas).
-3. Navegue para a pasta oficial do projeto no seu terminal:
-   `cd c:\caminho\para\backoffice_prj`
-4. Na raiz da pasta, execute o Docker Compose para subir ambos os serviços:
-   `docker-compose up -d --build`
-5. O PostgreSQL estará rodando com a senha segura (5432) e o servidor Backoffice subirá na porta 8080.
-6. Confira o andamento da aplicação subindo com: `docker-compose logs -f app`
+The application follows a standard Spring MVC layered architecture with server-side rendering:
 
-**Opção 2: Híbrido (Docker Banco + Maven Java App)**
-Se você é desenvolvedor e vai editar/compilar o código fonte localmente:
-1. Certifique-se de que tem o Java instalado (Passo 1).
-2. Na raiz da pasta, ligue exclusivamente a peça do Banco de Dados pelo Compose:
-   `docker-compose up -d db`
-3. Se estiver em Windows, ligue a aplicação usando o Maven Wrapper:
-   `.\mvnw.cmd spring-boot:run`
-   Se estiver Linux/Mac, acione com: `./mvnw spring-boot:run`
-4. O Spring Web começará a rodar e injetar o Tomcat nas portas internas, junto com os Admins oficiais.
+```
+Templates (Thymeleaf HTML)
+    ↑ rendered by
+Controllers (Auth, User, Profile, Audit, Home)
+    ↓
+Services (UserService, AuditService)
+    ↓
+Repositories (UserRepository, AuditLogRepository)
+    ↓
+PostgreSQL (backoffice)
+```
 
-*Quer usar Banco de Dados Nativo?*
-Caso deteste Docker, baixe o instalador do Postgres (`https://postgresql.org/download/`), crie a role `admin` no banco global local pra liberar a escuta `5432` da mesma forma.
+- **AuthController** — Renders the login page; Spring Security handles authentication.
+- **UserController** — CRUD operations for user management (list, create, delete, reactivate, role toggle, password reset).
+- **ProfileController** — User profile viewing and editing, including initial profile setup flow.
+- **AuditController** — Paginated audit log viewer.
+- **HomeController** — Dashboard landing page.
+- **SecurityConfig** — Configures form login, role-based URL access, and a custom authentication success handler that redirects incomplete profiles.
+- **DataSeeder** — Seeds the database with an initial admin user on first run.
 
-### Passo 3: Acessando o Sistema Oficial
-Com os passos estabilizados, o sistema fluirá do JPA:
+### Containerisation
 
-1. Acesse seu navegador oficial em: **http://localhost:8080**
-2. Ele vai exigir o Login (Veja o Painel de Credenciais no Fim deste Documento).
+A `Dockerfile` builds the application with Maven and produces a lightweight JRE image. The `docker-compose.yml` provisions both the application container (port `8080`) and a PostgreSQL 15 Alpine container (port `5432`).
 
-E pra desligar quando fechar tudo?
-- Na **Opção 1**: Apenas rode `docker-compose down`.
-- Na **Opção 2**: No terminal de execução do app, use `CTRL + C` para matar o servidor Java e então no terminal do Docker, dê um `docker-compose down`.
+## Tech Stack
 
----
+| Layer | Technology |
+|---|---|
+| Language | Java 21 |
+| Framework | Spring Boot 4.x |
+| Web Layer | Spring MVC |
+| Templates | Thymeleaf |
+| Security | Spring Security (form-based login, role-based access) |
+| ORM | Spring Data JPA (Hibernate) |
+| Database | PostgreSQL 15 |
+| Migrations | Flyway |
+| Validation | Jakarta Bean Validation |
+| Build | Maven (with Maven Wrapper) |
+| Containerisation | Docker, Docker Compose |
 
-## Tecnologias e Stack
+## Getting Started
 
-- Backend: Java 21 LTS, Spring Boot 3, Spring Security 6, Spring Data JPA.
-- Frontend: Thymeleaf (Template Engine), Tailwind CSS, Vanilla JS.
-- Banco de Dados: PostgreSQL.
-- Gerenciamento de Pacotes: Maven Wrapper (mvnw).
-- Ecossistema: Stateful Architecture gerenciadas nativamente (`JSESSIONID`).
+### Prerequisites
 
----
+- Java 21+
+- Maven 3.9+ (or use the included `mvnw` wrapper)
+- Docker and Docker Compose (for containerised setup)
 
-## Regras de Negocio e Logica
+### Installation
 
-### 1. The "First Login" Flow (Bloqueio de Setup Inicial)
-O ciclo se intercede pela variavel interna `isCompletedProfile = false`.
-O usuario loga com a senha entregue pela administracao, mas entra num loop de travamento visual. Nao consegue usar o painel `/users`, ou `/perfil`. Toda requisicao resulta em redirect pra aba `/profile/setup`. Somente completando a string gigante de dados civis (CPF mascardo, Email valido, Salario base monetario real R$) e ativando a Flag true de boolean com Regex de Strong Password que a conta volta livre para o RBAC.
+```bash
+# Clone the repository
+git clone https://github.com/contatovictorhugos/bko-project.git
+cd bko-project
 
-### 2. A Conta "Master Root" (admin)
-Existe uma conta superprotegida de bootstrap inicial.
-Pessoas com Cargo Admin nao podem alterar a permissao e deletar o user `admin`.
-Ele jamais fara setup de profile, forçando-o ser utilitario invisivel com Redirect System do Spring Controller.
+# Install dependencies
+./mvnw clean install
+```
 
----
+### Configuration
 
-## Seguranca, Senhas e Acessos
+| Variable | Description | Example |
+|---|---|---|
+| `SPRING_DATASOURCE_URL` | JDBC connection string | `jdbc:postgresql://localhost:5432/backoffice` |
+| `SPRING_DATASOURCE_USERNAME` | Database username | `admin` |
+| `SPRING_DATASOURCE_PASSWORD` | Database password | `adminpassword` |
 
-### 1. Insecure Direct Object Reference (IDOR) Shield: UUID
-Evitamos IDs longos normais (Id: 1000). Todo ator na base reflete primariamente de base generica `java.util.UUID`.
-Invisibilizando tamanho macro da folha de pagamento para forasteiros e rastreio.
+### Running locally
 
-### 2. Requerimentos Regex de Senha
-`^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,}$`
-Demanda-se obrigatoriamente letras uppercase, baixas, num e special contendo autocomplete form-killer que quebra memorizacoes nativas do Google Manager invadindo edicao.
+```bash
+# Start the database with Docker Compose
+docker compose up -d db
 
-### 3. API Reset Administrativo (Reset to CPF)
-Endpoints limitados e blindados a `@PreAuthorize`. Rota de API POST acatada pela camada de Servico puxa o regex cru `replaceAll("\\D", "")` e tranca o Bcrypt Encoder num Long Integer pro User que perdeu acesso.
+# Run the application
+./mvnw spring-boot:run
+```
 
----
+Or run the full stack in containers:
 
-## Role Based Access Control (RBAC)
+```bash
+docker compose up --build
+```
 
-- ROLE_USER: Visao minimalista (Users Directory). Cegueira de Documentos Pessoais (RG, CPF) e Salario Ocultado.
-- ROLE_ADMIN: Dashboard expansivo. Controle total, demissao (DELETE route), Alteracao de niveis (TOGGLE route), Edicao visual em Real e visualizacao profunda documental.
+The application starts on **port 8080**. Navigate to `http://localhost:8080/login` to access the admin panel.
 
----
+## Project Structure
 
-## Credenciais Seedadas
+```
+bko-project/
+├── src/
+│   ├── main/
+│   │   ├── java/com/backoffice/core/
+│   │   │   ├── config/           # Data seeder
+│   │   │   ├── controller/       # MVC controllers (Auth, User, Profile, Audit, Home)
+│   │   │   ├── domain/           # JPA entities (User, AuditLog, RoleType)
+│   │   │   ├── dto/              # Data transfer objects
+│   │   │   ├── repository/       # Spring Data repositories
+│   │   │   ├── security/         # Security config, UserDetails, success handler
+│   │   │   └── service/          # Business logic (UserService, AuditService)
+│   │   └── resources/
+│   │       ├── db/migration/     # Flyway SQL migrations
+│   │       ├── templates/        # Thymeleaf HTML templates
+│   │       │   ├── fragments/    # Reusable template fragments (head, sidebar)
+│   │       │   ├── login.html
+│   │       │   ├── users-list.html
+│   │       │   ├── profile-setup.html
+│   │       │   ├── profile-edit.html
+│   │       │   ├── audit-list.html
+│   │       │   └── logout-success.html
+│   │       └── application.yml
+│   └── test/                     # Unit and integration tests
+├── Dockerfile
+├── docker-compose.yml
+└── pom.xml
+```
 
-- Entidade Corporate Controller Master:
-  - Usuario: admin
-  - Senha: admin
-  - Cargo: ROLE_ADMIN
+## Ecosystem
 
-- Entidade Base de Equipe em Pendencia First Login:
-  - Usuario: user1
-  - Senha: password
-  - Cargo: ROLE_USER
+This project is part of the **Projetcs** suite. The following projects work together:
+
+| Project | Role | Depends On |
+|---|---|---|
+| **key-management-service** | REST API — cryptographic key lifecycle management | PostgreSQL |
+| **mail-notifier-service** | REST API — transactional email delivery with encryption | key-management-service API, PostgreSQL, Brevo |
+| **fipe-csv** | REST API — FIPE vehicle pricing table to CSV export | FIPE public API |
+| **bko-project** | Server-rendered web app — internal backoffice administration | PostgreSQL |
+| **split-csv** | CLI tool — splits large CSV files into smaller parts | — |
+| **mergeCSV** | CLI tool — merges multiple CSV files into one | — |
+| **prj_extensao** | Mobile app (React Native / Expo) — Methodist church community app | Firebase |
+
+> **This project**: `bko-project` (Backoffice) is a standalone internal administration panel. It does not depend on other projects in this suite; it manages its own PostgreSQL database for user and audit data.
+
+## Contributing
+
+1. Fork the repository.
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. Commit your changes: `git commit -m 'feat: add your feature'`
+4. Push to the branch: `git push origin feature/your-feature-name`
+5. Open a Pull Request.
+
+Please follow [Conventional Commits](https://www.conventionalcommits.org/) for commit messages.
